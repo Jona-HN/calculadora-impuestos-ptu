@@ -10,16 +10,15 @@ botonCalcular.addEventListener("click", calcularImpuesto);
 
 function calcularImpuesto()
 {
-  var diasMes = parseFloat(document.getElementById("cajaDiasMes").value);
   var PTU = parseFloat(document.getElementById("cajaPTU").value);
   var UMA = parseFloat(document.getElementById("cajaUMA").value);
   var ingresoOrdinario = parseFloat(document.getElementById("cajaIngresoOrdinario").value);
   
-  if(diasMes && PTU && UMA && ingresoOrdinario > 0)
+  if(PTU && UMA && ingresoOrdinario > 0)
   {
     var maximo_PTU_exento = UMA * 15;
     var PTU_gravada = PTU - maximo_PTU_exento;
-    var PTU_gravada_mensual_promedio = PTU_gravada / 12; //es lo mismo que dividir el PTU entre 365 y multiplicarlo por 30.4 (365/12)
+    var PTU_gravada_mensual_promedio = (PTU_gravada / 365) * 30.4;
     var baseGravable = ingresoOrdinario + PTU_gravada_mensual_promedio;
     var limitesInferioresArt96 = [0.01, 578.53, 4910.19, 8629.21, 10031.08, 12009.95, 24222.32, 38177.70, 72887.51, 97183.34, 291550.01];
     var limitesSuperioresArt96 = [578.52, 4910.18, 8629.20, 10031.07, 12009.94, 24222.31, 38177.69, 72887.50, 97183.33, 291550.00];
@@ -27,6 +26,10 @@ function calcularImpuesto()
     var porcentajes = [1.92, 6.40, 10.88, 16.00, 17.92, 21.36, 23.52, 30.00, 32.00, 34.00, 35.00];
     var ISR_ingresos_ordinarios = 0;
     var ISR_art_174 = 0;
+    var limitesInferioresSubsidio = [0.01, 1768.97, 2653.39, 3472.85, 3537.88, 4446.16, 4717.19, 5335.43, 6224.68, 7113.91, 7382.34];
+    var limitesSuperioresSubsidio = [1768.96, 2653.38, 3472.84, 3537.87, 4446.15, 4717.18, 5335.42, 6224.67, 7113.90, 7382.33];
+    var subsidiosMensuales = [407.02, 406.83, 406.62, 392.77, 382.46, 354.23, 324.87, 294.63, 253.54, 217.61, 0.00];
+    var subsidioCorrespondiente = 0;
     console.log("PTU gravada = " + PTU_gravada);
     console.log("PTU mensual promedio = " + PTU_gravada_mensual_promedio)
     console.log("base gravable = " + baseGravable)
@@ -56,6 +59,25 @@ function calcularImpuesto()
       excedente = baseGravable - limitesInferioresArt96[i];
       impuestoMarginal = excedente * porcentajes[i];
       ISR_ingresos_ordinarios = impuestoMarginal + cuotasFijas[i];
+    }
+
+    if(ingresoOrdinario < limitesInferioresSubsidio[10])
+    {
+      for(var i = 0; i < limitesInferioresSubsidio.length - 1; i++)
+      {
+        if(ingresoOrdinario >= limitesInferioresSubsidio[i] && ingresoOrdinario <= limitesSuperioresSubsidio[i])
+        {
+          console.log("rango subsidio sobre ingresos en las tablas = " + (i + 1));
+          subsidioCorrespondiente = subsidiosMensuales[i];
+          break;
+        }
+      }  
+    }
+    else
+    {
+      console.log("subsidio se ubica en el último rango");
+      var i = 10;
+      subsidioCorrespondiente = subsidiosMensuales[i];
     }
 
     if(baseGravable < limitesInferioresArt96[10])
@@ -92,7 +114,7 @@ function calcularImpuesto()
     console.log("tasa de retención = " + tasaRetencion);
 
     var ISR_a_cargo_de_la_PTU = PTU_gravada * (tasaRetencion / 100);
-    var ISR_a_retener = ISR_ingresos_ordinarios + ISR_a_cargo_de_la_PTU;
+    var ISR_a_retener = ISR_ingresos_ordinarios - subsidioCorrespondiente;
     
     areaResultados1.innerHTML = "ISR sobre la base del artículo 174: " + "$" + ISR_art_174.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
     areaResultados2.innerHTML = "Tasa de retención: " + tasaRetencion + "%";
