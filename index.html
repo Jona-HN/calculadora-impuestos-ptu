@@ -23,18 +23,28 @@
     <div class="formulario">
         <form>
             <p>
+                <label for="cajaIngresoOrdinario"> Ingrese el ingreso ordinario mensual: </label>
+                <input name="cajaIngresoOrdinario" type="text" id="cajaIngresoOrdinario"/>        
+            </p>
+
+            <p>
                 <label for="cajaPTU"> Ingrese la PTU del período: </label>
                 <input name="cajaPTU" type="text" id="cajaPTU"/>
             </p>
             
             <p>
-                <label for="cajaUMA"> Ingrese la UMA: </label>
-                <input name="cajaUMA" type="text" id="cajaUMA"/>
+                <label for="selectorUMA"> Seleccione el año (UMA diario): </label>
+                <select name="selectorUMA" id="selectorUMA">
+                    <option value="nada"> Seleccione una opción </option>
+                    <option value="2020">  2020 ($86.88)</option>
+                    <option value="2019"> 2019 ($84.49) </option>
+                    <option value="2018"> 2018 ($80.60) </option>
+                    <option value="2017"> 2017 ($75.49) </option>
+                    <option value="otro"> Otro... </option>
+                </select>
+                <div id="contenedor_UMA_diferente"></div>
             </p>
-            <p>
-                <label for="cajaIngresoOrdinario"> Ingrese el ingreso ordinario mensual: </label>
-                <input name="cajaIngresoOrdinario" type="text" id="cajaIngresoOrdinario"/>        
-            </p>
+
             <p id="botonCalcular">
                 <button type="button" id="botonCalcular"> Calcular </button>
             </p>
@@ -51,5 +61,5 @@
         </footer>
     </div>
 </body>
-<script src="script.js"></script>
+<script src="script.js" type="text/javascript"></script>
 </html>
