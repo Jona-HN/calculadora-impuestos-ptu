@@ -1,12 +1,7 @@
 var botonCalcular = document.getElementById("botonCalcular");
-var areaResultados1 = document.getElementById("areaResultados1");
-var areaResultados2 = document.getElementById("areaResultados2");
-var areaResultados3 = document.getElementById("areaResultados3");
-var areaResultados4 = document.getElementById("areaResultados4");
+var areaResultados = document.getElementById("areaResultados");
 
 botonCalcular.addEventListener("click", calcularImpuesto);
-
-  // Las cantidades que se manejan durante el proceso corresponden a unidades por mes
 
 function calcularImpuesto()
 {
@@ -115,11 +110,24 @@ function calcularImpuesto()
 
     var ISR_a_cargo_de_la_PTU = PTU_gravada * (tasaRetencion / 100);
     var ISR_a_retener = ISR_ingresos_ordinarios - subsidioCorrespondiente;
-    
-    areaResultados1.innerHTML = "ISR sobre la base del artículo 174: " + "$" + ISR_art_174.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
-    areaResultados2.innerHTML = "Tasa de retención: " + tasaRetencion + "%";
-    areaResultados3.innerHTML = "ISR a cargo de la PTU: " + "$" + ISR_a_cargo_de_la_PTU.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
-    areaResultados4.innerHTML = "ISR total a retener: " + "$" + ISR_a_retener.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
+	
+	areaResultados.innerHTML = 
+	`
+	<style> .resultados {border: 5px solid; padding: 5px;} </style>
+	<h3> Resultados </h3>
+	<p>
+		ISR sobre la base del artículo 174 = $${ISR_art_174.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,')}
+	</p>
+	<p>
+		Tasa de retención = ${tasaRetencion}%
+	</p>
+	<p>
+		ISR a cargo de la PTU = $${ISR_a_cargo_de_la_PTU.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,')}
+	</p>
+	<p>
+		ISR total a retener = $${ISR_a_retener.toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,')}
+	</p>
+	`;
   }
   else
   {
