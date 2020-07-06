@@ -1,25 +1,63 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calculadora Impuestos PTU</title>
+    <meta charset="utf-8">
+    <title> 
+        Calculadora Impuestos PTU 
+    </title>
+    <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
-  <h1>Calculadora de impuestos PTU</h1>
-  <p><i>El período debe ser considerado como el número de días trabajados.</i></p><hr/>
-  Ingrese la PTU del período:
-  <input type="text" id="cajaPTU"/><hr/>
-  Ingrese la UMA:
-  <input type="text" id="cajaUMA"/><hr/>
-  Ingrese el ingreso ordinario mensual:
-  <input type="text" id="cajaIngresoOrdinario"/><hr/>
-  <button type="button" id="botonCalcular"><b><i>Calcular</i></b></button><hr/>
-  <p><b>Resultados:</b></p>
-  <p id="areaResultados1"></p>
-  <p id="areaResultados2"></p>
-  <p id="areaResultados3"></p>
-  <p id="areaResultados4"></p>
+    <div class="titulo">
+        <header>
+            <h1>
+                Calculadora de impuestos PTU
+            </h1>
+        </header>
+    </div>
+
+    <div class="separador">
+        <!-- Soy un separador -->
+    </div>
+
+    <div class="formulario">
+        <form>
+            <p>
+                <label for="cajaPTU"> Ingrese la PTU del período: </label>
+                <input name="cajaPTU" type="text" id="cajaPTU"/>
+            </p>
+            
+            <p>
+                <label for="cajaUMA"> Ingrese la UMA: </label>
+                <input name="cajaUMA" type="text" id="cajaUMA"/>
+            </p>
+            <p>
+                <label for="cajaIngresoOrdinario"> Ingrese el ingreso ordinario mensual: </label>
+                <input name="cajaIngresoOrdinario" type="text" id="cajaIngresoOrdinario"/>        
+            </p>
+            <p id="botonCalcular">
+                <button type="button" id="botonCalcular"> Calcular </button>
+            </p>
+        </form>
+    </div>
+
+    <!-- <div class="resultados">
+        <h3>
+        Resultados:
+        </h3>
+        <p id="areaResultados1"></p>
+        <p id="areaResultados2"></p>
+        <p id="areaResultados3"></p>
+        <p id="areaResultados4"></p>
+    </div> -->
+
+    <div class="footer">
+        <footer>
+            <p>
+                Jonathan Herrera &copy 2020
+            </p>
+        </footer>
+    </div>
 </body>
 <script src="script.js"></script>
 </html>

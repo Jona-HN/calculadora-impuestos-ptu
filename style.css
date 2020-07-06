@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@200&display=swap');
+
+body
+{
+    background-color: gray;
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+}
+ 
+.separador
+{
+    background-color: rgb(60, 60, 60);
+    margin: 10px 0;
+    margin-top: 0;
+    height: 20px;
+}
+
+.titulo
+{
+    background-color: black;
+    color: white;
+    font: Normal 15px "Fira Sans", sans-serif;
+    height: 50px;
+}
+
+.titulo h1
+{
+    text-align: center;
+    margin-top: 0;
+    padding: 7.5px 0;
+}
+
+.formulario
+{
+    margin: 0 30px;
+    list-style: none;
+    background-color: lightgray;
+    border: 5px solid;
+    border-radius: 15px;
+    padding: 5px;
+    float:none;
+}
+
+.formulario form
+{
+    margin-left: 20%;
+}
+
+.formulario button
+{
+    margin-left:33%;
+    font: bold 15px Roboto, sans-serif;
+}
+
+.footer
+{
+    font-weight: bold;
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    background-color: black;
+    color: rgb(182, 182, 182);
+    text-align: center;
+}
