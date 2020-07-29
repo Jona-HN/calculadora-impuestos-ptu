@@ -7,7 +7,7 @@ var contenedor_UMA_diferente = document.getElementById("contenedor_UMA_diferente
 selectorUMA.addEventListener("change", () =>
 {
 	var añoUMA = selectorUMA.value;
-	if(añoUMA == "otro")
+	if (añoUMA == "otro")
 	{
 		contenedor_UMA_diferente.innerHTML =
 		`
@@ -19,7 +19,7 @@ selectorUMA.addEventListener("change", () =>
 	}
 	else
 	{
-		switch(añoUMA)
+		switch (añoUMA)
 		{
 			case "2020":
 				UMA = 86.88;
@@ -43,7 +43,7 @@ botonCalcular.addEventListener("click", () =>
 	var PTU = parseFloat(document.getElementById("cajaPTU").value);
 	var ingresoOrdinario = parseFloat(document.getElementById("cajaIngresoOrdinario").value);
 
-	if(UMA && PTU && ingresoOrdinario > 0)
+	if (UMA && PTU && ingresoOrdinario > 0)
 	{
 		var maximo_PTU_exento = UMA * 15;
 		var PTU_gravada = PTU - maximo_PTU_exento;
@@ -63,13 +63,13 @@ botonCalcular.addEventListener("click", () =>
 		console.log("PTU mensual promedio = " + PTU_gravada_mensual_promedio)
 		console.log("base gravable = " + baseGravable)
 
-		if(ingresoOrdinario < limitesInferioresArt96[10])
+		if (ingresoOrdinario < limitesInferioresArt96[10])
 		{
 			var excedente = 0;
 			var impuestoMarginal = 0;
 			for(var i = 0; i < limitesInferioresArt96.length - 1; i++)
 			{
-				if(ingresoOrdinario >= limitesInferioresArt96[i] && ingresoOrdinario <= limitesSuperioresArt96[i])
+				if (ingresoOrdinario >= limitesInferioresArt96[i] && ingresoOrdinario <= limitesSuperioresArt96[i])
 				{
 					console.log("rango ISR sobre ingresos ordinarios en las tablas = " + (i + 1));
 					excedente = ingresoOrdinario - limitesInferioresArt96[i];
@@ -90,11 +90,11 @@ botonCalcular.addEventListener("click", () =>
 			ISR_ingresos_ordinarios = impuestoMarginal + cuotasFijas[i];
 		}
 
-		if(ingresoOrdinario < limitesInferioresSubsidio[10])
+		if (ingresoOrdinario < limitesInferioresSubsidio[10])
 		{
 			for(var i = 0; i < limitesInferioresSubsidio.length - 1; i++)
 			{
-				if(ingresoOrdinario >= limitesInferioresSubsidio[i] && ingresoOrdinario <= limitesSuperioresSubsidio[i])
+				if (ingresoOrdinario >= limitesInferioresSubsidio[i] && ingresoOrdinario <= limitesSuperioresSubsidio[i])
 				{
 					console.log("rango subsidio sobre ingresos en las tablas = " + (i + 1));
 					subsidioCorrespondiente = subsidiosMensuales[i];
@@ -109,13 +109,13 @@ botonCalcular.addEventListener("click", () =>
 			subsidioCorrespondiente = subsidiosMensuales[i];
 		}
 
-		if(baseGravable < limitesInferioresArt96[10])
+		if (baseGravable < limitesInferioresArt96[10])
 		{
 			var excedente = 0;
 			var impuestoMarginal = 0;
 			for(var i = 0; i < limitesInferioresArt96.length - 1; i++)
 			{
-				if(baseGravable >= limitesInferioresArt96[i] && baseGravable <= limitesSuperioresArt96[i])
+				if (baseGravable >= limitesInferioresArt96[i] && baseGravable <= limitesSuperioresArt96[i])
 				{
 					console.log("rango ISR art 174 en las tablas = " + (i + 1));
 					excedente = baseGravable - limitesInferioresArt96[i];

@@ -11,68 +11,81 @@ body
 .separador
 {
     background-color: rgb(60, 60, 60);
-    margin: 10px 0;
-    margin-top: 0;
     height: 20px;
+    width: 100%;
 }
 
-.titulo
+header
 {
-    margin: 0;
     background-color: black;
     color: white;
     font: Normal 15px "Fira Sans", sans-serif;
-    min-height: 50px;
 }
 
-.titulo h1
+header h1
 {
     margin: 0;
     text-align: center;
-    line-height: middle;
     padding: 7.5px 0;
 }
 
-.formulario
+form
 {
-    margin: 0 30px;
+    margin: 10px 15%;
     list-style: none;
     background-color: lightgray;
     border: 5px solid;
     border-radius: 15px;
     padding: 5px;
-    float:none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    min-width: 185px;
 }
 
-.formulario form
+form .contenedorFormulario
 {
-    margin-left: 20%;
+    display: flex;
+    flex-grow: 2;
+    flex-direction: column;
+    text-align: start;
+    align-items: center;
+    flex-wrap: wrap;
 }
 
-.formulario button
+form .contenedorFormulario input
+{
+    width: 100px;
+}
+
+form .contenedorFormulario select
+{
+    font-style: italic;
+}
+
+form .contenedorBoton
+{
+    display: flex;
+    flex-direction: row;
+    flex-grow: 1;
+    justify-content:center;
+    align-items: center;
+    width: 100px;
+    height: 50px;
+}
+
+form .contenedorBoton button
 {
     color: white;
     background-color: black;
     border: 4px double gray;
-    margin-left:33%;
     font: bold 15px Roboto, sans-serif;
 }
 
-.formulario button:hover
+form button:hover
 {
     opacity: 0.7;
-}
-
-.footer
-{
-    font-weight: bold;
-    position: absolute;
-    bottom: 10px;
-    width: 100%;
-    background-color: black;
-    color: rgb(182, 182, 182);
-    text-align: center;
-    margin-top: 20px;
 }
 
 .resultados
@@ -82,11 +95,23 @@ body
     list-style: none;
     background-color: lightgray;
     border-radius: 15px;
-    float:none;
+    float: none;
 }
 
 .resultados h3
 {
     padding-bottom: 10px;
     border-bottom: 10px double;
+}
+
+footer
+{
+    min-height: 50px;
+    background-color: black;
+    color: rgb(182, 182, 182);
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
 }
