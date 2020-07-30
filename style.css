@@ -109,14 +109,17 @@ form button:hover
 
 footer
 {
+    width: 100%;
     min-height: 50px;
     background-color: black;
     color: rgb(182, 182, 182);
     margin-top: 20px;
+    position: absolute;
+    bottom: 0;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    align-items: center;
+    align-items: flex-end;
 }
 
 #contenedor_UMA_diferente
