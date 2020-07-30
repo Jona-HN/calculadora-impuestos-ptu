@@ -90,12 +90,15 @@ form button:hover
 
 .resultados
 {
+    border: 5px solid;
+    padding: 5px;
     text-align: center;
     margin: 20px 20%;
     list-style: none;
     background-color: lightgray;
     border-radius: 15px;
     float: none;
+    display:none;
 }
 
 .resultados h3
@@ -114,4 +117,9 @@ footer
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
+}
+
+#contenedor_UMA_diferente
+{
+    display: none;
 }
